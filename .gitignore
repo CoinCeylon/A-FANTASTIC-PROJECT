@@ -1,0 +1,53 @@
+# Local configuration & secrets (used by bloodchain-project/config.php)
+config.local.php
+.env
+.env.*
+!.env.example
+
+# Blockchain / wallet keys & sensitive files
+*.skey
+*.vkey
+*.seed
+*.mnemonic
+*.pem
+*.key
+
+# PHP / Composer & logs
+vendor/
+composer.phar
+.phpunit.result.cache
+*.log
+error_log
+
+# Midnight Compact build output & Node tooling (if compiled locally)
+contracts/managed/
+managed/
+node_modules/
+dist/
+build/
+
+# Local databases & temporary dumps (schema.sql and migrate.sql remain tracked)
+*.sqlite
+*.sqlite3
+*.db
+dump.sql
+*.sql.bak
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.tmp
+*.bak
