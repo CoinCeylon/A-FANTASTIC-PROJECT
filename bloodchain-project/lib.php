@@ -102,10 +102,14 @@ function page_head(string $title): void { ?>
     <span>Blood unit custody · Cardano + Midnight</span>
   </div>
   <div class="wallet-bar">
-    <span class="chain-chip" title="Cardano L1 anchoring network">Cardano: <b id="cardano-net-badge"><?= h(CARDANO_NETWORK) ?></b></span>
-    <button type="button" class="btn-wallet" id="btn-connect-cardano">Connect Cardano</button>
-    <span class="chain-chip midnight" title="Midnight Network ZK privacy layer">Midnight: <b id="midnight-net-badge"><?= h(MIDNIGHT_NETWORK) ?></b></span>
-    <button type="button" class="btn-wallet midnight" id="btn-connect-midnight">Connect Midnight</button>
+    <div class="wallet-group">
+      <span class="chain-chip" title="Cardano L1 anchoring network">Cardano: <b id="cardano-net-badge"><?= h(CARDANO_NETWORK) ?></b></span>
+      <button type="button" class="btn-wallet" id="btn-connect-cardano">Connect Cardano</button>
+    </div>
+    <div class="wallet-group">
+      <span class="chain-chip midnight" title="Midnight Network ZK privacy layer">Midnight: <b id="midnight-net-badge"><?= h(MIDNIGHT_NETWORK) ?></b></span>
+      <button type="button" class="btn-wallet midnight" id="btn-connect-midnight">Connect Midnight</button>
+    </div>
   </div>
 </header>
 <div class="wallet-status-strip" id="wallet-status-strip" hidden></div>

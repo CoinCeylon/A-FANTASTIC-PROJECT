@@ -82,28 +82,35 @@ page_head('Dashboard'); ?>
 
 <div class="cols">
   <section>
-    <h2>Blood units</h2>
+    <div class="section-head">
+      <h2>Blood units</h2>
+      <a href="#register-unit" class="mobile-jump">+ Register unit</a>
+    </div>
     <?php if (!$units): ?><p class="empty">No units yet. Register the first one using the form.</p><?php endif; ?>
-    <table>
-      <thead><tr><th>Unit</th><th>Type</th><th>Status</th><th>Midnight / Cardano</th><th>Expires (UTC)</th></tr></thead>
-      <tbody>
-      <?php foreach ($units as $u): ?>
-        <tr>
-          <td><a href="unit.php?code=<?= h($u['unit_code']) ?>"><?= h($u['unit_code']) ?></a></td>
-          <td><?= h($u['blood_type']) ?></td>
-          <td><span class="pill <?= h($u['status']) ?>"><?= h(str_replace('_',' ',$u['status'])) ?></span></td>
-          <td class="chain-cell">
-            <span class="badge midnight"><?= h($u['midnight_status'] ?? 'unshielded') ?></span>
-            <span class="badge cardano"><?= (int)$u['anchored_count'] ?>/<?= (int)$u['event_count'] ?> tx</span>
-          </td>
-          <td><?= h(substr($u['expires_at'],0,10)) ?></td>
-        </tr>
-      <?php endforeach; ?>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="units-table">
+        <thead><tr><th>Unit</th><th>Type</th><th>Status</th><th>Midnight / Cardano</th><th>Expires (UTC)</th></tr></thead>
+        <tbody>
+        <?php foreach ($units as $u): ?>
+          <tr>
+            <td data-label="Unit"><a href="unit.php?code=<?= h($u['unit_code']) ?>"><?= h($u['unit_code']) ?></a></td>
+            <td data-label="Type"><?= h($u['blood_type']) ?></td>
+            <td data-label="Status"><span class="pill <?= h($u['status']) ?>"><?= h(str_replace('_',' ',$u['status'])) ?></span></td>
+            <td data-label="Midnight / Cardano" class="chain-cell">
+              <div class="chain-badges">
+                <span class="badge midnight"><?= h($u['midnight_status'] ?? 'unshielded') ?></span>
+                <span class="badge cardano"><?= (int)$u['anchored_count'] ?>/<?= (int)$u['event_count'] ?> tx</span>
+              </div>
+            </td>
+            <td data-label="Expires (UTC)"><?= h(substr($u['expires_at'],0,10)) ?></td>
+          </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <aside>
+  <aside id="register-unit">
     <h2>Register a unit</h2>
     <?php if ($err): ?><p class="error"><?= h($err) ?></p><?php endif; ?>
     <form method="post" class="card">
@@ -122,7 +129,7 @@ page_head('Dashboard'); ?>
         <input type="text" name="donor_ref" maxlength="80" placeholder="Never stored in plaintext" autocomplete="off">
       </label>
       <label>Temperature (°C)
-        <input type="number" name="temp_c" step="0.1" value="4.0" data-temp required>
+        <input type="number" name="temp_c" step="0.1" inputmode="decimal" value="4.0" data-temp required>
       </label>
       <p class="hint" data-temp-hint></p>
       <button type="submit">Register unit &amp; shield</button>

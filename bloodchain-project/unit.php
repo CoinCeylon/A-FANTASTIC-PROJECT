@@ -93,7 +93,10 @@ page_head($unit['unit_code']); ?>
 
 <div class="cols">
   <section>
-    <h2>Custody timeline</h2>
+    <div class="section-head">
+      <h2>Custody timeline</h2>
+      <?php if (!$locked): ?><a href="#log-handoff" class="mobile-jump">+ Log handoff</a><?php endif; ?>
+    </div>
     <ol class="timeline">
     <?php foreach ($records as $r):
       $meta = cardano_metadata_payload($unit, $r);
@@ -178,7 +181,7 @@ page_head($unit['unit_code']); ?>
     </ol>
   </section>
 
-  <aside>
+  <aside id="log-handoff">
     <h2>Log a handoff</h2>
     <?php if ($locked): ?>
       <p class="hint">This unit is <?= h($unit['status']) ?> and can't receive new events.</p>
@@ -192,7 +195,7 @@ page_head($unit['unit_code']); ?>
           <select name="to_org"><?php foreach ($orgs as $o): ?><option><?= h($o) ?></option><?php endforeach; ?></select>
         </label>
         <label>Temperature (°C)
-          <input type="number" name="temp_c" step="0.1" value="4.0" data-temp required>
+          <input type="number" name="temp_c" step="0.1" inputmode="decimal" value="4.0" data-temp required>
         </label>
         <p class="hint" data-temp-hint></p>
         <label>Note <small>(shielded by Midnight, omitted from Cardano)</small>
